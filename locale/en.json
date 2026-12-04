@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Folder search",
+    "description": "Adds a \"Find in folder\" item to the directory context menu of the workspace file tree. Picking it opens a right-Sidebar page that searches file CONTENTS inside that folder — packaged ripgrep, fixed-string, case-insensitive, .gitignore respected by default — and lists matches grouped by file with their line numbers; clicking a file or a match opens it in the preview at that line. Behavior and limits: content only, never file names; .git and dependency/build directories (node_modules, dist, build) are skipped, as are binary files and files above 2 MB; at most about 1200 matches in 4000 files are returned, with notices when capped; the search runs in the workspace through this plugin's own authenticated Host route and sends nothing elsewhere. Turning the plugin off removes the menu item and the page."
+  }
+}
