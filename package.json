@@ -47,7 +47,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/350832850/dsh-plugin-folder-search.git"
+    "url": "git+https://github.com/yang726turbo/dsh-plugin-folder-search.git"
   },
   "publishConfig": {
     "access": "public"

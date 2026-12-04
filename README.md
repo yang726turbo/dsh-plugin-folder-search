@@ -20,7 +20,7 @@ Plugins → Add plugin → dsh-plugin-folder-search@1.0.0
 **Git 直装**
 
 ```text
-Plugins → Add plugin → https://github.com/350832850/dsh-plugin-folder-search.git
+Plugins → Add plugin → https://github.com/yang726turbo/dsh-plugin-folder-search.git
 ```
 
 装完刷新页面，在文件页（⌘P）右键任意文件夹 → **在文件夹中查找**。
