@@ -275,7 +275,7 @@ window.__ModuleLoader__.load({
       '.fsx-hit{display:flex;gap:8px;align-items:baseline;min-width:0;width:100%;padding:3px 10px 3px 18px;color:inherit;font:inherit;text-align:left;background:transparent;border:0;border-radius:var(--dsw-radius-md);cursor:pointer}',
       '.fsx-lineNo{flex:none;min-width:34px;color:var(--dsw-alias-label-tertiary);font-size:11px;text-align:right;font-variant-numeric:tabular-nums}',
       '.fsx-snippet{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--dsw-alias-label-secondary);font-size:12px}',
-      '.fsx-mark{color:var(--dsw-alias-state-brand-primary);background:transparent}',
+      '.fsx-mark{color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 14%,transparent);border-radius:2px}',
       '@media(hover:hover){.fsx-file:hover,.fsx-hit:hover{background:var(--dsw-alias-interactive-bg-hover)}}',
     ].join('\n')
 
