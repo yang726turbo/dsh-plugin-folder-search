@@ -1,5 +1,15 @@
 # @local/folder-search
 
+## 安装 / Install
+
+1. 把仓库设为 Public（Settings → General → Change visibility）。
+2. 在 DSH 里打开 **Plugins → Add plugin**，粘贴：
+   `https://github.com/350832850/dsh-plugin-folder-search.git`
+3. 安装完成后，在文件页（⌘P）右键任意文件夹 → **在文件夹中查找**。
+
+无需构建：`client.js` 是可直接加载的浏览器模块，`index.js` 是 Host 半。
+
+
 A DeepSeek Harness bundle that adds **在文件夹中查找 / Find in folder** to the
 workspace file tree's directory context menu and a folder-scoped **file content**
 search page in the right Sidebar.
