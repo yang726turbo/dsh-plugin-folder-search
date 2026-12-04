@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Adds a \"Find in folder\" action to the workspace file tree's directory context menu and a folder-scoped search page in the right Sidebar.",
+  "description": "DSH plugin (DeepSeek Harness): find text inside a folder from the workspace file tree — content search with packaged ripgrep, matches grouped by file with line numbers and jump-to-line.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -32,5 +32,18 @@
       ]
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "harness",
+    "dsh-plugin",
+    "plugin",
+    "search",
+    "folder-search",
+    "find-in-folder",
+    "content-search",
+    "ripgrep"
+  ]
 }

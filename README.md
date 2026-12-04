@@ -1,4 +1,13 @@
-# @local/folder-search
+# dsh-plugin-folder-search
+
+DSH plugin (DeepSeek Harness) — **find text inside a folder** from the
+workspace file tree: right-click a directory, search file **contents** with
+packaged ripgrep, see matches grouped by file with line numbers, and jump to
+the matching line in the preview.
+
+**Keywords:** dsh · deepseek · deepseek-harness · harness · dsh-plugin · plugin ·
+folder search · find in folder · content search · workspace search · file search
+· ripgrep
 
 ## 安装 / Install
 
