@@ -10,13 +10,13 @@
  * opens a file — or a line — in the Sidebar's preview.
  */
 window.__ModuleLoader__.load({
-  id: '@local/folder-search',
+  id: 'dsh-plugin-folder-search',
   factory(require) {
     const React = require('react')
     const { createElement: h, Fragment, useCallback, useEffect, useRef, useState } = React
 
     /** This implementation's identity in the tab system, and the page kind it opens. */
-    const ID = '@local/folder-search'
+    const ID = 'dsh-plugin-folder-search'
     const KIND = 'folder-search'
 
     /** This package's copy namespace. */

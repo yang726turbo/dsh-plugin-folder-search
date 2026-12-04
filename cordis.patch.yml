@@ -1,3 +1,3 @@
 - insert:
     - id: folder-search
-      name: '@local/folder-search'
+      name: 'dsh-plugin-folder-search'

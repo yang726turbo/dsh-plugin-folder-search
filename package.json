@@ -1,7 +1,6 @@
 {
-  "name": "@local/folder-search",
+  "name": "dsh-plugin-folder-search",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "DSH plugin (DeepSeek Harness): find text inside a folder from the workspace file tree — content search with packaged ripgrep, matches grouped by file with line numbers and jump-to-line.",
   "exports": {
@@ -45,5 +44,12 @@
     "find-in-folder",
     "content-search",
     "ripgrep"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/350832850/dsh-plugin-folder-search.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

@@ -11,10 +11,10 @@ folder search · find in folder · content search · workspace search · file se
 
 ## 安装 / Install
 
-1. 把仓库设为 Public（Settings → General → Change visibility）。
-2. 在 DSH 里打开 **Plugins → Add plugin**，粘贴：
+1. 在 DSH 里打开 **Plugins → Add plugin**，粘贴：
    `https://github.com/350832850/dsh-plugin-folder-search.git`
-3. 安装完成后，在文件页（⌘P）右键任意文件夹 → **在文件夹中查找**。
+   （发布后也可用 `dsh-plugin-folder-search@1.0.0`）
+2. 安装完成后，在文件页（⌘P）右键任意文件夹 → **在文件夹中查找**。
 
 无需构建：`client.js` 是可直接加载的浏览器模块，`index.js` 是 Host 半。
 
