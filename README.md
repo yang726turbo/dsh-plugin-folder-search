@@ -12,9 +12,12 @@ search page in the right Sidebar.
   search field focused.
 - Typing searches file **contents** (not names) inside that folder through the
   bundle's own authenticated Host route, which runs packaged ripgrep:
-  fixed-string, case-insensitive, `.gitignore` respected, `.git` and
+  fixed-string, case-insensitive by default, `.gitignore` respected, `.git` and
   dependency/build directories (`node_modules`, `dist`, `build`, `coverage`,
   `.next`, …) skipped, binary files skipped, files above 2 MB skipped.
+- The search bar carries two toggles on its right: **区分大小写 / Match case**
+  (`Aa`) and **全词匹配 / Match whole word** (`ab`); both re-run the search and
+  re-highlight the snippets.
 - Matches draw grouped by file: a file row with its directory and hit count,
   then each matching line with its number and the query highlighted.
 - Clicking a file or a matching line opens it in the Sidebar's preview at that

@@ -88,6 +88,8 @@ async function searchFolder(ctx, request) {
   const sessionId = params.get('session')
   const folder = params.get('folder')
   const query = params.get('q')?.trim()
+  const matchCase = params.get('case') === '1'
+  const matchWord = params.get('word') === '1'
   if (sessionId === null || sessionId === '') return json(400, { code: 'bad-request', message: 'missing session' })
   const absolute = folder !== null && (folder.startsWith('/') || /^[A-Za-z]:[/\\]/.test(folder) || folder.startsWith('\\\\'))
   if (!absolute) return json(400, { code: 'bad-request', message: 'absolute folder required' })
@@ -107,7 +109,9 @@ async function searchFolder(ctx, request) {
   try {
     const handle = await spawnRipgrep(ctx.subprocess, {
       argv: [
-        '--json', '--fixed-strings', '--ignore-case', '--path-separator=/', '--max-filesize=2M',
+        '--json', '--fixed-strings', '--path-separator=/', '--max-filesize=2M',
+        ...(matchCase ? ['--case-sensitive'] : ['--ignore-case']),
+        ...(matchWord ? ['--word-regexp'] : []),
         ...[...VCS_NAMES, ...DEFAULT_EXCLUDES].map(exclusion),
         '-e', query,
         ...(rel === '' ? [] : ['--', rel]),

@@ -29,6 +29,8 @@ window.__ModuleLoader__.load({
       'menu.findError': '无法打开文件夹搜索',
       'search.placeholder': '搜索文件内容',
       'search.clear': '清空搜索',
+      'search.matchCase': '区分大小写',
+      'search.matchWord': '全词匹配',
       'status.running': '正在搜索…',
       'status.results': '{hits} 处匹配 · {files} 个文件',
       'status.empty': '没有匹配项',
@@ -51,6 +53,8 @@ window.__ModuleLoader__.load({
       'menu.findError': 'Folder search could not open',
       'search.placeholder': 'Search file contents',
       'search.clear': 'Clear search',
+      'search.matchCase': 'Match case',
+      'search.matchWord': 'Match whole word',
       'status.running': 'Searching…',
       'status.results': '{hits} matches in {files} files',
       'status.empty': 'No matches',
@@ -137,10 +141,12 @@ window.__ModuleLoader__.load({
      * @param query - the literal query; metacharacters are escaped.
      * @returns the line, as text or as text and `<mark>` segments.
      */
-    const highlightText = (text, query) => {
+    const highlightText = (text, query, matchCase, matchWord) => {
       const needle = query.trim()
       if (needle === '' || text === '') return text
-      const pattern = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu')
+      const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const body = matchWord ? `(?<!\\w)${escaped}(?!\\w)` : escaped
+      const pattern = new RegExp(body, matchCase ? 'gu' : 'giu')
       const parts = []
       let at = 0
       for (const match of text.matchAll(pattern)) {
@@ -166,11 +172,13 @@ window.__ModuleLoader__.load({
      * @param signal - the search's lifetime.
      * @returns the answer, or why the route could not search.
      */
-    const searchContents = async (sessionId, query, folder, signal) => {
+    const searchContents = async (sessionId, query, folder, signal, options) => {
       const url = new URL('api/folder-search', document.baseURI)
       url.searchParams.set('session', sessionId)
       url.searchParams.set('folder', folder)
       url.searchParams.set('q', query)
+      if (options?.matchCase === true) url.searchParams.set('case', '1')
+      if (options?.matchWord === true) url.searchParams.set('word', '1')
       let response
       try {
         response = await fetch(url, { signal })
@@ -245,6 +253,9 @@ window.__ModuleLoader__.load({
       '.fsx-input::-webkit-search-cancel-button{display:none}',
       '.fsx-clear{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:4px;color:var(--dsw-alias-label-secondary);background:transparent;border:0;border-radius:var(--dsw-radius-md);cursor:pointer}',
       '.fsx-clear svg{width:14px;height:14px}',
+      '.fsx-toggle{flex:0 0 auto;min-width:24px;height:24px;padding:0 4px;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:11px;font-weight:600;background:transparent;border:0;border-radius:var(--dsw-radius-md);cursor:pointer}',
+      '@media(hover:hover){.fsx-toggle:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}}',
+      '.fsx-toggle[aria-pressed="true"]{color:var(--dsw-alias-state-business-primary);background:var(--dsw-alias-bg-layer-2)}',
       '@media(hover:hover){.fsx-clear:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}}',
       '.fsx-status{display:flex;flex:0 0 auto;gap:6px;align-items:center;min-height:18px;margin:0;padding:2px 18px 0;color:var(--dsw-alias-label-tertiary);font:var(--dsw-font-xxs-12)}',
       '.fsx-statusLine{display:block;min-width:0}',
@@ -294,6 +305,8 @@ window.__ModuleLoader__.load({
       const input = useRef(null)
       const results = useRef(null)
       const [query, setQuery] = useState('')
+      const [matchCase, setMatchCase] = useState(false)
+      const [matchWord, setMatchWord] = useState(false)
       const [retry, setRetry] = useState(0)
       // `{ phase: 'idle' }` before anything, `running` while a search is under way with the
       // last answer still drawn, and `settled` with the answer or the failure.
@@ -319,7 +332,7 @@ window.__ModuleLoader__.load({
           // The last answer stays drawn while the new one runs, except a failure, which the
           // running search replaces rather than sitting beside the spinner.
           setSearchState((previous) => ({ phase: 'running', result: previous.result?.ok === true ? previous.result : undefined }))
-          search(sessionId, trimmed, folder, controller.signal).then((answer) => {
+          search(sessionId, trimmed, folder, controller.signal, { matchCase, matchWord }).then((answer) => {
             if (controller.signal.aborted) return
             setSearchState({ phase: 'settled', result: answer })
           }, (error) => {
@@ -331,7 +344,7 @@ window.__ModuleLoader__.load({
           })
         }, 200)
         return () => { clearTimeout(timer); controller.abort() }
-      }, [folder, cwd, query, sessionId, search, retry])
+      }, [folder, cwd, query, sessionId, search, retry, matchCase, matchWord])
 
       // The field takes the keyboard when the page opens and when the folder or its workspace arrives.
       useEffect(() => { input.current?.focus() }, [folder, cwd])
@@ -468,6 +481,14 @@ window.__ModuleLoader__.load({
               onChange: (event) => { setQuery(event.target.value) },
               onKeyDown,
             }),
+            h('button', {
+              type: 'button', className: 'fsx-toggle', 'aria-pressed': matchCase, 'aria-label': translate('search.matchCase'),
+              title: translate('search.matchCase'), onClick: () => { setMatchCase((value) => !value) },
+            }, 'Aa'),
+            h('button', {
+              type: 'button', className: 'fsx-toggle', 'aria-pressed': matchWord, 'aria-label': translate('search.matchWord'),
+              title: translate('search.matchWord'), onClick: () => { setMatchWord((value) => !value) },
+            }, 'ab'),
             query === '' ? null : h('button', {
               type: 'button', className: 'fsx-clear', 'aria-label': translate('search.clear'),
               onClick: () => { setQuery(''); input.current?.focus() },
@@ -511,7 +532,7 @@ window.__ModuleLoader__.load({
               onClick: () => { openFile(file.path, hit.line) },
             },
               h('span', { className: 'fsx-lineNo' }, typeof hit.line === 'number' && hit.line > 0 ? String(hit.line) : ''),
-              h('span', { className: 'fsx-snippet' }, highlightText(hit.text, query)),
+              h('span', { className: 'fsx-snippet' }, highlightText(hit.text, query, matchCase, matchWord)),
             )),
           )
         })),
